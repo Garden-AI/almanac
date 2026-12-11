@@ -1,0 +1,88 @@
+{
+  "name": "SevenNet-Omni",
+  "families": [
+    "equivariant"
+  ],
+  "codeUrl": "https://github.com/MDIL-SNU/SevenNet",
+  "paperRefs": [
+    "sevennet-omni",
+    "sevennet"
+  ],
+  "checkpoints": [
+    {
+      "id": "sevennet-omni",
+      "heads": {
+        "kwarg": "modal",
+        "values": [
+          {
+            "id": "mpa"
+          },
+          {
+            "id": "omat24",
+            "dataset": "omat24"
+          },
+          {
+            "id": "matpes_pbe",
+            "dataset": "matpes"
+          },
+          {
+            "id": "matpes_r2scan",
+            "dataset": "matpes"
+          },
+          {
+            "id": "mp_r2scan"
+          },
+          {
+            "id": "oc20",
+            "dataset": "oc20"
+          },
+          {
+            "id": "oc22",
+            "dataset": "oc22"
+          },
+          {
+            "id": "odac23",
+            "dataset": "odac23"
+          },
+          {
+            "id": "omol25_low",
+            "dataset": "omol25"
+          },
+          {
+            "id": "omol25_high",
+            "dataset": "omol25"
+          },
+          {
+            "id": "spice",
+            "dataset": "spice"
+          },
+          {
+            "id": "qcml"
+          },
+          {
+            "id": "pet_mad",
+            "dataset": "mad"
+          }
+        ]
+      }
+    }
+  ],
+  "customCheckpoint": "sevennet:custom",
+  "trainingData": [
+    "mptrj",
+    "salex",
+    "omat24",
+    "matpes",
+    "oc20",
+    "oc22",
+    "odac23",
+    "omol25",
+    "spice",
+    "mad"
+  ],
+  "license": {
+    "name": "MIT",
+    "url": "https://github.com/MDIL-SNU/SevenNet/blob/main/LICENSE"
+  },
+  "notes": "Multi-fidelity model: one output per training fidelity, selected with `setup_kwargs={\"modal\": ...}`. Energies from different modals are at different levels of theory and are not comparable. `mpa` is the combined MPtrj and sAlex fidelity (PBE/PBE+U); `omol25_high` covers OMol25's high-spin configurations."
+}

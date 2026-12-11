@@ -22,6 +22,7 @@
       "id": "escn-l4-m2-lay12-s2ef-oc20-2m"
     }
   ],
+  "customCheckpoint": "escn:custom",
   "trainingData": [
     "oc20"
   ],

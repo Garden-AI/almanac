@@ -1,0 +1,46 @@
+{
+  "name": "NequIP",
+  "families": [
+    "equivariant"
+  ],
+  "releaseDate": "2025-08-28",
+  "codeUrl": "https://github.com/mir-group/nequip",
+  "weightsUrl": "https://www.nequip.net/",
+  "paperRefs": [
+    "nequip",
+    "nequip-framework"
+  ],
+  "checkpoints": [
+    {
+      "id": "nequip-oam-s",
+      "params": "0.6M"
+    },
+    {
+      "id": "nequip-oam-m",
+      "params": "3.2M"
+    },
+    {
+      "id": "nequip-oam-l",
+      "params": "9.6M"
+    },
+    {
+      "id": "nequip-oam-xl",
+      "params": "32.1M"
+    },
+    {
+      "id": "nequip-mp-l",
+      "params": "9.6M"
+    }
+  ],
+  "customCheckpoint": "nequip:custom",
+  "trainingData": [
+    "omat24",
+    "salex",
+    "mptrj"
+  ],
+  "license": {
+    "name": "CC-BY-4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "notes": "The OAM models are pretrained on OMat24 and fine-tuned on sAlex and MPtrj; nequip-mp-l is trained on MPtrj alone, and its authors do not recommend it for production use. All are PBE-level.\n\nOn GPU the model is compiled ahead of time for the GPU type it runs on. The first load on a new GPU type compiles before it runs, which takes several minutes for the larger models; later loads reuse the compiled file. If that first load hits the worker startup timeout, raise `timeout=` on the calculator, or pass `setup_kwargs={\"compile\": False}` to run without compiling."
+}
