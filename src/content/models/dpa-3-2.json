@@ -1,0 +1,204 @@
+{
+  "name": "DPA-3.2 / 3.3",
+  "families": [
+    "mpnn"
+  ],
+  "releaseDate": "2025-12-26",
+  "codeUrl": "https://github.com/deepmodeling/deepmd-kit",
+  "huggingFaceId": "deepmodelingcommunity/DPA-3.2-5M",
+  "paperRefs": [
+    "dpa-3"
+  ],
+  "checkpoints": [
+    {
+      "id": "dpa-3.2-5m",
+      "params": "5M",
+      "heads": {
+        "kwarg": "head",
+        "values": [
+          {
+            "id": "OMat24",
+            "dataset": "omat24"
+          },
+          {
+            "id": "OMol25",
+            "dataset": "omol25"
+          },
+          {
+            "id": "MPTrj",
+            "dataset": "mptrj"
+          },
+          {
+            "id": "OC20M",
+            "dataset": "oc20"
+          },
+          {
+            "id": "OC22",
+            "dataset": "oc22"
+          },
+          {
+            "id": "ODAC23",
+            "dataset": "odac23"
+          },
+          {
+            "id": "Alex2D"
+          },
+          {
+            "id": "MPGen_OpenCSP"
+          },
+          {
+            "id": "Domains_Alloy"
+          },
+          {
+            "id": "Domains_Anode"
+          },
+          {
+            "id": "Domains_Cluster"
+          },
+          {
+            "id": "Domains_FerroEle"
+          },
+          {
+            "id": "Domains_SSE_PBE"
+          },
+          {
+            "id": "Domains_SemiCond"
+          },
+          {
+            "id": "H2O_H2O_PD"
+          },
+          {
+            "id": "Metals_AlMgCu"
+          },
+          {
+            "id": "Metals_AgAu_PBED3"
+          },
+          {
+            "id": "Others_In2Se3"
+          },
+          {
+            "id": "Alloy_APEX"
+          },
+          {
+            "id": "SSE_ABACUS"
+          },
+          {
+            "id": "Hybrid_Perovskite"
+          },
+          {
+            "id": "Electrolyte"
+          },
+          {
+            "id": "Organic_Reactions"
+          }
+        ]
+      },
+      "modelInputs": [
+        "charge",
+        "spin"
+      ]
+    },
+    {
+      "id": "dpa-3.3-1m",
+      "params": "1M",
+      "heads": {
+        "kwarg": "head",
+        "values": [
+          {
+            "id": "OMat24",
+            "dataset": "omat24"
+          },
+          {
+            "id": "OMol25",
+            "dataset": "omol25"
+          },
+          {
+            "id": "MPTrj",
+            "dataset": "mptrj"
+          },
+          {
+            "id": "OC20M",
+            "dataset": "oc20"
+          },
+          {
+            "id": "OC22",
+            "dataset": "oc22"
+          },
+          {
+            "id": "ODAC23",
+            "dataset": "odac23"
+          },
+          {
+            "id": "Alex2D"
+          },
+          {
+            "id": "MPGen_OpenCSP"
+          },
+          {
+            "id": "Domains_Alloy"
+          },
+          {
+            "id": "Domains_Anode"
+          },
+          {
+            "id": "Domains_Cluster"
+          },
+          {
+            "id": "Domains_FerroEle"
+          },
+          {
+            "id": "Domains_SSE_PBE"
+          },
+          {
+            "id": "Domains_SemiCond"
+          },
+          {
+            "id": "H2O_H2O_PD"
+          },
+          {
+            "id": "Metals_AlMgCu"
+          },
+          {
+            "id": "Metals_AgAu_PBED3"
+          },
+          {
+            "id": "Others_In2Se3"
+          },
+          {
+            "id": "Alloy_APEX"
+          },
+          {
+            "id": "SSE_ABACUS"
+          },
+          {
+            "id": "Hybrid_Perovskite"
+          },
+          {
+            "id": "Electrolyte"
+          },
+          {
+            "id": "Organic_Reactions"
+          }
+        ]
+      },
+      "modelInputs": [
+        "charge",
+        "spin"
+      ]
+    }
+  ],
+  "customCheckpoint": "dpa:custom",
+  "trainingData": [
+    "omat24",
+    "omol25",
+    "mptrj",
+    "oc20",
+    "oc22",
+    "odac23"
+  ],
+  "license": {
+    "name": "CC-BY-4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "notes": "Multitask checkpoints trained on the OpenLAM v2 collection, which replaces v1's molecular data with OMol25: one fitting head per training dataset, and a head must be selected. Pick the head whose dataset is closest to your system and check that it covers your elements. Head names match deepmd-kit's own `model-branch` names; matching is case-insensitive.\n\nBoth checkpoints take total charge and spin multiplicity (2S+1) as inputs, `atoms.info[\"charge\"]` and `atoms.info[\"spin\"]`; without them the model assumes a neutral singlet. DPA-3.3-1M is a 6-layer model, much shallower than the 24-layer DPA-3.2-5M."
+}

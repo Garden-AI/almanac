@@ -1,0 +1,43 @@
+{
+  "name": "PET-OMol",
+  "families": [
+    "learned-symmetry"
+  ],
+  "releaseDate": "2026-09-25",
+  "codeUrl": "https://github.com/lab-cosmo/upet",
+  "huggingFaceId": "lab-cosmo/upet",
+  "paperRefs": [
+    "pet"
+  ],
+  "checkpoints": [
+    {
+      "id": "pet-omol-s",
+      "modelInputs": [
+        "charge",
+        "spin"
+      ]
+    },
+    {
+      "id": "pet-omol-m",
+      "modelInputs": [
+        "charge",
+        "spin"
+      ]
+    },
+    {
+      "id": "pet-omol-l",
+      "modelInputs": [
+        "charge",
+        "spin"
+      ]
+    }
+  ],
+  "trainingData": [
+    "omol25"
+  ],
+  "license": {
+    "name": "BSD-3-Clause",
+    "url": "https://github.com/lab-cosmo/upet/blob/main/LICENSE"
+  },
+  "notes": "The UPET (PET architecture) models trained on OMol25 at the ωB97M-V level, for molecules, metal complexes and electrolytes. They read total charge and spin multiplicity (2S+1) from `atoms.info[\"charge\"]` and `atoms.info[\"spin\"]`. When these are missing the model assumes a neutral singlet without warning, which is wrong for ions and radicals: set both on every structure that is not a neutral singlet.\n\nOn AMD GPUs the neighbor-list search runs on the CPU, so very large systems take longer per step than on NVIDIA GPUs."
+}

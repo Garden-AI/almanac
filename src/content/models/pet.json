@@ -28,5 +28,6 @@
   "license": {
     "name": "BSD-3-Clause",
     "url": "https://github.com/lab-cosmo/upet/blob/main/LICENSE"
-  }
+  },
+  "notes": "pet-omatpes-l is trained at the r²SCAN level of theory (MatPES), while pet-oam-xl is trained at the PBE level, so energies from the two checkpoints are not comparable. Do not mix them within one set of calculations."
 }

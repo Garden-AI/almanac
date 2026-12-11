@@ -463,3 +463,27 @@ html:not(.gotigers) .am-unlisted { display: none !important; }
   border-bottom-color: var(--oxblood);
 }
 .am-fhead-heads-sep { color: var(--ink-3); font-size: var(--fs-xs); }
+/* Long rosters fold to about one line (split at build time in index.astro).
+   The folded heads follow a native <details> toggle in the DOM, so
+   `[open] ~` reveals them without JS; the toggle itself is ordered last, so
+   it reads as the end of the line ("24 more") or of the full roster
+   ("fewer"). The folded wrapper is display: contents, so revealed heads wrap
+   as items of the same flex line as the first ones. */
+.am-heads-rest { display: none; }
+.am-heads-fold[open] ~ .am-heads-rest { display: contents; }
+.am-heads-fold { order: 1; }
+.am-heads-fold summary {
+  list-style: none;
+  cursor: pointer;
+  font-size: var(--fs-sm);
+  letter-spacing: var(--track-label);
+  color: var(--ink-3);
+  border-bottom: 0.5px solid transparent;
+  transition: color .12s, border-color .12s;
+}
+.am-heads-fold summary::-webkit-details-marker { display: none; }
+.am-heads-fold summary:hover { color: var(--ink); border-bottom-color: var(--ink-3); }
+.am-heads-fold summary:focus-visible { outline: 0.5px solid var(--ink-3); outline-offset: 2px; }
+.am-heads-fold .am-heads-less,
+.am-heads-fold[open] .am-heads-more { display: none; }
+.am-heads-fold[open] .am-heads-less { display: inline; }

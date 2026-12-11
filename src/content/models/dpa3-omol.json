@@ -1,0 +1,30 @@
+{
+  "name": "DPA3-OMol",
+  "families": [
+    "mpnn"
+  ],
+  "releaseDate": "2026-03-18",
+  "codeUrl": "https://github.com/deepmodeling/deepmd-kit",
+  "huggingFaceId": "deepmodelingcommunity/DPA3-Omol-Large",
+  "paperRefs": [
+    "dpa-3"
+  ],
+  "checkpoints": [
+    {
+      "id": "dpa3-omol-large",
+      "modelInputs": [
+        "charge",
+        "spin"
+      ]
+    }
+  ],
+  "customCheckpoint": "dpa:custom",
+  "trainingData": [
+    "omol25"
+  ],
+  "license": {
+    "name": "CC-BY-4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "notes": "Single-task DPA-3 model trained on OMol25 (ωB97M-V/def2-TZVPD). It takes total charge and spin multiplicity (2S+1) as inputs, `atoms.info[\"charge\"]` and `atoms.info[\"spin\"]`; without them the model assumes a neutral singlet, which is wrong for ions and radicals."
+}
