@@ -61,6 +61,7 @@
       "params": "153M"
     }
   ],
+  "customCheckpoint": "equiformer:custom",
   "trainingData": [
     "oc20",
     "omat24",

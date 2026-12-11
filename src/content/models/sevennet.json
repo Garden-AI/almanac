@@ -1,0 +1,31 @@
+{
+  "name": "SevenNet",
+  "families": [
+    "equivariant"
+  ],
+  "codeUrl": "https://github.com/MDIL-SNU/SevenNet",
+  "paperRefs": [
+    "sevennet"
+  ],
+  "checkpoints": [
+    {
+      "id": "sevennet-0"
+    },
+    {
+      "id": "sevennet-l3i5"
+    },
+    {
+      "id": "sevennet-omat"
+    }
+  ],
+  "customCheckpoint": "sevennet:custom",
+  "trainingData": [
+    "mptrj",
+    "omat24"
+  ],
+  "license": {
+    "name": "MIT",
+    "url": "https://github.com/MDIL-SNU/SevenNet/blob/main/LICENSE"
+  },
+  "notes": "sevennet-0 and sevennet-l3i5 are trained on MPtrj (PBE/PBE+U); sevennet-l3i5 raises the maximum angular order from 2 to 3. sevennet-omat is trained on OMat24 alone."
+}

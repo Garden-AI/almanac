@@ -1,0 +1,34 @@
+{
+  "name": "Allegro",
+  "families": [
+    "equivariant"
+  ],
+  "releaseDate": "2025-08-28",
+  "codeUrl": "https://github.com/mir-group/allegro",
+  "weightsUrl": "https://www.nequip.net/",
+  "paperRefs": [
+    "allegro",
+    "nequip-framework"
+  ],
+  "checkpoints": [
+    {
+      "id": "allegro-oam-l",
+      "params": "9.7M"
+    },
+    {
+      "id": "allegro-mp-l",
+      "params": "18.7M"
+    }
+  ],
+  "customCheckpoint": "allegro:custom",
+  "trainingData": [
+    "omat24",
+    "salex",
+    "mptrj"
+  ],
+  "license": {
+    "name": "CC-BY-4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "notes": "Allegro is strictly local, which is what lets it scale across many GPUs in LAMMPS. allegro-oam-l is pretrained on OMat24 and fine-tuned on sAlex and MPtrj; allegro-mp-l is trained on MPtrj alone. Both are PBE-level.\n\nOn GPU the model is compiled ahead of time for the GPU type it runs on. The first load on a new GPU type compiles before it runs (a few minutes); later loads reuse the compiled file. If that first load hits the worker startup timeout, raise `timeout=` on the calculator, or pass `setup_kwargs={\"compile\": False}` to run without compiling."
+}
