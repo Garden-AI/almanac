@@ -1,0 +1,44 @@
+{
+  "name": "DPA4",
+  "families": [
+    "equivariant"
+  ],
+  "releaseDate": "2026-08-13",
+  "codeUrl": "https://github.com/deepmodeling/deepmd-kit",
+  "huggingFaceId": "deepmodelingcommunity/DPA4-OMat24",
+  "paperRefs": [
+    "dpa4"
+  ],
+  "checkpoints": [
+    {
+      "id": "dpa4-nano-omat24",
+      "params": "0.5M"
+    },
+    {
+      "id": "dpa4-mini-omat24",
+      "params": "0.7M"
+    },
+    {
+      "id": "dpa4-neo-omat24",
+      "params": "1.1M"
+    },
+    {
+      "id": "dpa4-air-omat24",
+      "params": "5.1M"
+    },
+    {
+      "id": "dpa4-plus-omat24",
+      "params": "8.8M"
+    }
+  ],
+  "customCheckpoint": "dpa:custom",
+  "trainingData": [
+    "omat24"
+  ],
+  "license": {
+    "name": "CC-BY-NC-4.0",
+    "nonCommercial": true,
+    "url": "https://creativecommons.org/licenses/by-nc/4.0/"
+  },
+  "notes": "Five sizes of one SO(3)-equivariant architecture, all trained on OMat24 alone (PBE/PBE+U level). The weights are licensed for non-commercial use only."
+}

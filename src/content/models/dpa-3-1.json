@@ -1,0 +1,136 @@
+{
+  "name": "DPA-3.1",
+  "families": [
+    "mpnn"
+  ],
+  "releaseDate": "2025-08-05",
+  "codeUrl": "https://github.com/deepmodeling/deepmd-kit",
+  "huggingFaceId": "deepmodelingcommunity/DPA-3.1-3M",
+  "paperRefs": [
+    "dpa-3"
+  ],
+  "checkpoints": [
+    {
+      "id": "dpa-3.1-3m",
+      "params": "3M",
+      "heads": {
+        "kwarg": "head",
+        "values": [
+          {
+            "id": "Omat24",
+            "dataset": "omat24"
+          },
+          {
+            "id": "MP_traj_v024_alldata_mixu",
+            "dataset": "mptrj"
+          },
+          {
+            "id": "OC20M",
+            "dataset": "oc20"
+          },
+          {
+            "id": "OC22",
+            "dataset": "oc22"
+          },
+          {
+            "id": "ODAC23",
+            "dataset": "odac23"
+          },
+          {
+            "id": "Alex2D"
+          },
+          {
+            "id": "SPICE2",
+            "dataset": "spice"
+          },
+          {
+            "id": "Domains_Alloy"
+          },
+          {
+            "id": "Domains_Anode"
+          },
+          {
+            "id": "Domains_Cluster"
+          },
+          {
+            "id": "Domains_Drug"
+          },
+          {
+            "id": "Domains_FerroEle"
+          },
+          {
+            "id": "Domains_SSE_PBE"
+          },
+          {
+            "id": "Domains_SSE_PBESol"
+          },
+          {
+            "id": "Domains_SemiCond"
+          },
+          {
+            "id": "Domains_Transition1x"
+          },
+          {
+            "id": "H2O_H2O_PD"
+          },
+          {
+            "id": "Metals_AlMgCu"
+          },
+          {
+            "id": "Metals_Sn"
+          },
+          {
+            "id": "Metals_Ti"
+          },
+          {
+            "id": "Metals_V"
+          },
+          {
+            "id": "Metals_W"
+          },
+          {
+            "id": "Metals_AgAu_PBED3"
+          },
+          {
+            "id": "Others_HfO2"
+          },
+          {
+            "id": "Others_In2Se3"
+          },
+          {
+            "id": "Alloy_tongqi"
+          },
+          {
+            "id": "SSE_ABACUS"
+          },
+          {
+            "id": "Hybrid_Perovskite"
+          },
+          {
+            "id": "solvated_protein_fragments"
+          },
+          {
+            "id": "Electrolyte"
+          },
+          {
+            "id": "Organic_Reactions"
+          }
+        ]
+      }
+    }
+  ],
+  "customCheckpoint": "dpa:custom",
+  "trainingData": [
+    "omat24",
+    "mptrj",
+    "oc20",
+    "oc22",
+    "odac23",
+    "spice"
+  ],
+  "license": {
+    "name": "CC-BY-4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "notes": "Multitask checkpoint trained on the OpenLAM v1 collection: one fitting head per training dataset, and a head must be selected. Pick the head whose dataset is closest to your system and check that it covers your elements. Head names match deepmd-kit's own `model-branch` names; matching is case-insensitive."
+}

@@ -26,5 +26,6 @@
   "license": {
     "name": "Apache-2.0",
     "url": "https://github.com/orbital-materials/orb-models/blob/main/LICENSE"
-  }
+  },
+  "notes": "On AMD GPUs, OrbMol-v2 supports non-periodic systems (molecules) only. For periodic cells its long-range electrostatics term uses GPU kernels that run only on NVIDIA hardware, so periodic calculations fail on AMD GPUs."
 }
