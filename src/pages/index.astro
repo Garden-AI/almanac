@@ -46,6 +46,22 @@ type FamilyGroup = {
   rows: FamilyRow[];
 };
 
+// Long head rosters (the OpenLAM multitask DPA models carry 23–31) fold to
+// about one line in the family header. Budgets are in characters of head
+// names plus separators, so short rosters (UMA's five, MACE-MH-1's six)
+// render whole with no control, and a folded roster shows as many heads as
+// fit the first line. The rest sit behind a native <details> toggle, so the
+// fold works without JS.
+const HEADS_FOLD_ABOVE = 110;
+const HEADS_VISIBLE_BUDGET = 80;
+const splitHeads = (heads: string[]): { shown: string[]; folded: string[] } => {
+  const width = (hs: string[]) => hs.reduce((n, h, i) => n + h.length + (i > 0 ? 3 : 0), 0);
+  if (width(heads) <= HEADS_FOLD_ABOVE) return { shown: heads, folded: [] };
+  let n = 1;
+  while (n < heads.length && width(heads.slice(0, n + 1)) <= HEADS_VISIBLE_BUDGET) n++;
+  return { shown: heads.slice(0, n), folded: heads.slice(n) };
+};
+
 type PerCluster = { verified: number; lapsed: number; na: number };
 const perCluster: Record<string, PerCluster> = {};
 for (const c of clusters) perCluster[c.id] = { verified: 0, lapsed: 0, na: 0 };
@@ -232,17 +248,37 @@ with RootstockCalculator(
               <td colspan={colSpan}>
                 <div class="am-fhead-inner">
                   <a class="am-fhead-name" href={fam.href}>{fam.name}</a>
-                  {fam.heads.length > 0 && (
-                    <span class="am-fhead-heads">
-                      <span class="sc am-heads-label">task heads</span>
-                      {fam.heads.map((h, i) => (
-                        <>
-                          {i > 0 && <span class="am-fhead-heads-sep">·</span>}
-                          <a class="mono am-head-link" href={`${fam.href}?head=${h}`}>{h}</a>
-                        </>
-                      ))}
-                    </span>
-                  )}
+                  {fam.heads.length > 0 && (() => {
+                    const { shown, folded } = splitHeads(fam.heads);
+                    const head = (h: string, i: number) => (
+                      <>
+                        {i > 0 && <span class="am-fhead-heads-sep">·</span>}
+                        <a class="mono am-head-link" href={`${fam.href}?head=${h}`}>{h}</a>
+                      </>
+                    );
+                    return (
+                      <span class="am-fhead-heads">
+                        <span class="sc am-heads-label">task heads</span>
+                        {shown.map((h, i) => head(h, i))}
+                        {folded.length > 0 && (
+                          <>
+                            {/* The toggle precedes the folded heads in the DOM
+                                (so `[open] ~` can reveal them, and focus moves
+                                from it into them) but sits last visually. */}
+                            <details class="am-heads-fold">
+                              <summary class="sc">
+                                <span class="am-heads-more">{folded.length} more</span>
+                                <span class="am-heads-less">fewer</span>
+                              </summary>
+                            </details>
+                            <span class="am-heads-rest" data-am-heads-rest={folded.join(' ').toLowerCase()}>
+                              {folded.map((h, i) => head(h, shown.length + i))}
+                            </span>
+                          </>
+                        )}
+                      </span>
+                    );
+                  })()}
                 </div>
               </td>
             </tr>
@@ -663,8 +699,28 @@ with RootstockCalculator(
           if (textMatch && !row.classList.contains('am-hidden')) hasVisibleRow = true;
         });
       head.hidden = !hasVisibleRow;
+      // A query naming a folded head unfolds the roster so the match is in
+      // view; the roster folds back once the query stops matching, unless
+      // the reader opened it by hand.
+      const fold = head.querySelector<HTMLDetailsElement>('.am-heads-fold');
+      const rest = head.querySelector<HTMLElement>('[data-am-heads-rest]')?.dataset.amHeadsRest ?? '';
+      if (fold) {
+        const hit = q.length > 0 && rest.includes(q);
+        if (hit && !fold.open) {
+          fold.open = true;
+          fold.dataset.amSearchOpened = '';
+        } else if (!hit && 'amSearchOpened' in fold.dataset) {
+          fold.open = false;
+          delete fold.dataset.amSearchOpened;
+        }
+      }
     });
   };
+
+  // Opening or closing the roster by hand takes it out of search's control.
+  document.querySelectorAll<HTMLDetailsElement>('.am-heads-fold summary').forEach((s) => {
+    s.addEventListener('click', () => delete (s.parentElement as HTMLDetailsElement).dataset.amSearchOpened);
+  });
 
   searchInput?.addEventListener('input', applySearch);
   applySearch();
